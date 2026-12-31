@@ -1,0 +1,55 @@
+{
+  "background_color": "#fff6ea",
+  "description": "Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Nota em Toda Venda",
+  "orientation": "portrait",
+  "scope": "./",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "Tela principal no computador",
+      "sizes": "1440x900",
+      "src": "screenshots/resultado-desktop.png",
+      "type": "image/png"
+    },
+    {
+      "form_factor": "narrow",
+      "label": "Tela principal no celular",
+      "sizes": "390x844",
+      "src": "screenshots/resultado-mobile.png",
+      "type": "image/png"
+    }
+  ],
+  "short_name": "Nota em Toda Venda",
+  "shortcuts": [
+    {
+      "name": "Conferir agora",
+      "short_name": "Conferir",
+      "url": "./#conferir"
+    }
+  ],
+  "start_url": "./",
+  "theme_color": "#fff6ea"
+}

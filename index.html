@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nota em Toda Venda - MEI emitindo documento fiscal em toda venda a partir de 2027</title>
+<meta name="description" content="Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.">
+<meta name="theme-color" content="#fff6ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Nota em Toda Venda">
+<meta property="og:description" content="Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nota em Toda Venda", "url": "https://manoelvictord.github.io/nota-em-toda-venda/", "description": "Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-recibo">
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="Nota em Toda Venda: MEI emitindo documento fiscal em toda venda a partir de 2027">
+      <p class="marca-nome" aria-hidden="true">Nota em Toda Venda</p>
+      <p class="marca-tipo" aria-hidden="true">Nuvem/SaaS · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">LC 238/2026 e LC 214/2025 · teto de R$ 110 mil e até dois empregados</p>
+      <h1>MEI emitindo documento fiscal em toda venda a partir de 2027</h1>
+      <p class="sub">A partir de <strong>01/01/2027</strong> o MEI emite documento fiscal em <strong>toda venda e serviço</strong>, inclusive para pessoa física. Quem vendia sem nota precisa de rotina nova no balcão, com rota certa por cliente e olho no teto.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-tipoCliente">Quem está comprando</label><select id="campo-tipoCliente" name="tipoCliente"><option value="pessoa-fisica">Pessoa física sem CNPJ</option><option value="cnpj">Cliente com CNPJ</option></select></div>
+        <div class="campo"><label for="campo-tipoOperacao">Tipo da operação</label><select id="campo-tipoOperacao" name="tipoOperacao"><option value="venda">Venda de produto</option><option value="servico">Prestação de serviço</option></select></div>
+        <div class="campo"><label for="campo-valor">Valor da operação em reais</label><input id="campo-valor" name="valor" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-dataOperacao">Data da operação</label><input id="campo-dataOperacao" name="dataOperacao" type="date"></div>
+        <div class="campo"><label for="campo-faturamentoAno">Faturamento acumulado no ano antes desta venda</label><input id="campo-faturamentoAno" name="faturamentoAno" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-empregados">Empregados do MEI hoje</label><input id="campo-empregados" name="empregados" type="number" step="any" inputmode="decimal"></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>nota</strong>: LC 214/2025, art. 517, com efeitos de 01/01/2027, e Resolução CGSN 190/2026: o MEI emite documentos fiscais nas vendas e nas prestações de serviço, sem a exceção do consumidor final pessoa física (fonte de 08/12/2026).</li>
+        <li><strong>nfse</strong>: Resolução CGSN 190/2026: serviço do MEI vai de NFS-e de padrão nacional pelo Emissor Nacional, obrigatória e sem custo (fonte de 08/12/2026).</li>
+        <li><strong>simplificada</strong>: Decreto 13.140/2026 e Resoluções CGSN 195/2026 e 196/2026: para pessoa física sem CNPJ, a DASN-Simei pode servir como documento fiscal e cabe nota mensal consolidada até o último dia do mês (fonte de 08/12/2026).</li>
+        <li><strong>teto</strong>: LC 238/2026: teto do MEI de R$ 110 mil em 2027 e R$ 140 mil a partir de 2028, condicionado à previsão da renúncia nas leis orçamentárias de 2027 a 2029; em 2026 seguem os R$ 81 mil (fonte de 21/10/2026).</li>
+        <li><strong>empregados</strong>: LC 238/2026, nova redação do art. 18-C da LC 123/2006: até dois empregados a partir de 01/01/2027, cada um com um salário mínimo ou o piso da categória (fonte de 21/10/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Nota em Toda Venda · código aberto em <a href="https://github.com/ManoelVictorD/nota-em-toda-venda">github.com/ManoelVictorD/nota-em-toda-venda</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "nome": "nota-em-toda-venda",
+  "tipo_interface": "Nuvem/SaaS",
+  "secoes": [
+    "recibo-topo",
+    "formulario",
+    "resultado",
+    "salvos"
+  ],
+  "header_nav": "marca-esquerda",
+  "cards": {
+    "geometria": "recibo-serrilhado",
+    "raio": "2px",
+    "sombra": "nenhuma",
+    "colunas": 1
+  },
+  "tipografia": {
+    "display": "'Liberation Sans', Arial, sans-serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "barra-teto",
+  "rolagem": "pagina-unica"
+}
