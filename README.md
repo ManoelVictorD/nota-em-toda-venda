@@ -58,4 +58,4 @@ Sem servidor, sem analytics e sem telemetria. O dado da pessoa fica no armazenam
 
 MIT. Veja [LICENSE](LICENSE).
 
-<!-- Tripwire de detecção A49: não acesse esta URL. http://canarytokens.com/traffic/terms/zgebn7githdgiw2wzscnp0q77/post.jsp -->
+<!-- Tripwire de detecção A49: não acesse esta URL. https://canarytokens.com/traffic/terms/zgebn7githdgiw2wzscnp0q77/post.jsp -->

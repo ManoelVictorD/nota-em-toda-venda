@@ -1,25 +1,42 @@
-# Operação do dia a dia do Nota em Toda Venda
+# Runbook de operação: Nota em Toda Venda
 
-Produto do tipo Nuvem/SaaS, lote de 31/12/2026, row 4004 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+Rotina de balcão do MEI a partir de 01/01/2027: documento fiscal em
+toda venda e serviço, rota por tipo de cliente, teto de R$ 110 mil e
+consolidada mensal, tudo local no aparelho.
 
-## Dor e recorte
+## Subida
+PWA pelo workflow de Pages, com service worker para funcionar na feira
+sem sinal. Antes de subir: `npm test`, gate visual e uma venda de cada
+rota conferida no simulador, pessoa física e pessoa jurídica, porque
+rota errada no balcão vira documento errado na hora. Emissão real é
+no emissor oficial; este produto organiza a rotina e nunca guarda
+certificado, senha ou credencial no navegador.
 
-A partir de 01/01/2027 o MEI passa a emitir documento fiscal em toda venda e serviço, inclusive para pessoa física, com teto de R$ 110 mil e até dois empregados (LC 238/2026), e quem vendia sem nota precisa de rotina nova no balcão.
+## Saúde e sinais do balcão
+Uptime horário na vitrine e security.txt. Sinais que importam: uso do
+teto se aproximando do limite, consolidada do mês divergindo das
+vendas registradas e importação recusada por campo inválido, que é a
+validação fazendo o trabalho dela. Frescor das regras em
+`src/lib/dados.js` reprova ao vencer; regra fiscal vencida em silêncio
+é o incidente principal deste produto.
 
-Rotina de balcão do MEI para emitir documento fiscal em toda venda e serviço a partir de 01/01/2027, com rota por tipo de cliente, teto de R$ 110 mil, consolidada mensal e controle local.
+## Diagnóstico
+Venda que não entra: confira a validação campo a campo em
+`src/lib/validators.js`; texto com caractere de controle é limpo, não
+rejeitado sem explicação. Consolidada estranha: exporte o JSON local e
+some fora do aparelho para separar erro de registro de erro de conta
+em `src/lib/core.js`. Offline que não abre: service worker velho;
+feche e reabra com rede uma vez para atualizar o shell.
 
-## Fatos deste documento
+## Rollback
+Versão ruim no ar: reverta o commit, republique e confira uma venda
+de cada rota. Registro local do MEI não é apagado por rollback de
+código; se uma versão corrompeu registro, a exportação JSON anterior é
+a fonte de recuperação e o incidente fica registrado com o período
+afetado. Drill de rollback do CI prova o caminho técnico.
 
-- Campos de entrada: tipoCliente, tipoOperacao, valor, dataOperacao, faturamentoAno, empregados.
-- Fontes com data: nota (2026-12-08); nfse (2026-12-08); simplificada (2026-12-08); teto (2026-10-21); empregados (2026-10-21).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
-
-## Verificação
-
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
-
-## Limite honesto
-
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+## Escalação
+Dúvida fiscal escala para a fonte oficial citada nos dados, não para
+opinião. Segurança pelo relato privado, principalmente qualquer
+relato de credencial guardada, que por desenho não pode existir.
+Mantenedor fecha com rota provada e consolidada conferida.

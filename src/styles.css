@@ -85,3 +85,15 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* Cores forçadas do sistema (ESP-16): estado e foco nunca só por cor
+   própria ou sombra; em forced-colors quem manda é a paleta do sistema. */
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-invalid="true"], .erro, [role="alert"] { color: CanvasText; border: 2px solid Highlight; }
+  .card, section, table, th, td { border-color: CanvasText; box-shadow: none; }
+}
